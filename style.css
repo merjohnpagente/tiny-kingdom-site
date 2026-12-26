@@ -21,3 +21,15 @@ footer{background:var(--ink);color:var(--sand);text-align:center;padding:2.5rem 
 ::selection{background:var(--banner);color:#fff}
 @keyframes drop{from{opacity:0;transform:translateY(-40px);filter:blur(8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h3{font:400 1.9rem/1 'Jersey 10',monospace}
+.roster{list-style:none;padding:0}
+.roster li{display:flex;align-items:center;gap:1rem;margin-bottom:.5rem}
+.roster li div{flex:1;min-width:0}
+.unit{flex:none;width:var(--f);height:var(--f);background:var(--img) 0 0 no-repeat;image-rendering:pixelated;zoom:.75;animation:idle calc(var(--n)*.1s) steps(var(--n)) infinite}
+.roster li:has([style*="320px"]) .unit{zoom:.6;margin:-64px -107px}
+.raiders{display:flex;flex-wrap:wrap;justify-content:center}
+.raiders .unit{zoom:.6;margin:-20px}
+dt{font-weight:700;margin-top:.8rem}
+dd{margin:0}
+@keyframes idle{to{background-position-x:calc(var(--n)*var(--f)*-1)}}
+@media (max-width:480px){.unit{zoom:.55}}
