@@ -1,0 +1,23 @@
+:root{--sea:#47aba9;--ink:#23303f;--sand:#f2dfb5;--banner:#2f6490}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sand);color:var(--ink);font:1.1rem/1.65 'Atkinson Hyperlegible',sans-serif}
+h1,h2,.download{font-family:'Jersey 10',monospace;font-weight:400;line-height:1}
+.stage{position:relative;height:100svh;min-height:560px;background:var(--sea);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+.title{position:relative;text-align:center;padding:5svh 1rem;pointer-events:none;color:#10202c}
+.title>*{display:block;margin-inline:auto}
+h1{font-size:clamp(3.5rem,13vw,6rem);animation:drop .9s cubic-bezier(.16,1,.3,1) both}
+.title p{font-weight:700}
+.download{pointer-events:auto;width:fit-content;margin-block:1rem .5rem;padding:.7rem 2rem .9rem;font-size:2rem;color:#fff;background:var(--banner);border-radius:8px;box-shadow:0 8px 16px #0f3b3a80;text-decoration:none;text-shadow:none;transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s}
+.download:hover{transform:translateY(-3px);background:#3a78ab}
+.download:active{transform:translateY(2px)}
+.download:focus-visible{outline:3px solid #fff;outline-offset:4px}
+main{max-width:62ch;margin:auto;padding:4rem 1.5rem}
+section+section{margin-top:3.5rem}
+h2{font-size:2.8rem;margin-bottom:.8rem}
+p+p,ol+p{margin-top:1rem}
+ol{padding-left:1.3rem}
+footer{background:var(--ink);color:var(--sand);text-align:center;padding:2.5rem 1rem}
+::selection{background:var(--banner);color:#fff}
+@keyframes drop{from{opacity:0;transform:translateY(-40px);filter:blur(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
