@@ -218,3 +218,33 @@ main section{scroll-margin-top:84px}
 /* ---------- Readable hero note ---------- */
 .stage{min-height:700px}
 .title small{width:fit-content;max-width:100%;padding:.2rem .8rem;line-height:1.4;font-weight:700;color:var(--ink);background:var(--paper);border-radius:12px}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .title>p,.title>.download,.title>small{animation:rise .7s cubic-bezier(.16,1,.3,1) backwards}
+  .title>p{animation-delay:.15s}
+  .title>.download{animation-delay:.3s}
+  .title>.release{animation-delay:.45s}
+  .title>small{animation-delay:.6s}
+  .reveal{opacity:0;translate:0 28px}
+  .reveal.in{opacity:1;translate:0 0;transition:opacity .6s ease,translate .6s cubic-bezier(.16,1,.3,1)}
+  .roster li,.raiders .unit,.release,.brand img,.avatar,.cast li,.tips li,.install li{transition:scale .25s,translate .25s,rotate .25s,background-color .25s,box-shadow .25s}
+  .map-frame img{transition:scale .5s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes rise{from{opacity:0;translate:0 20px}}
+.roster li{border-radius:14px}
+@media (hover:hover){
+  .roster li:hover{scale:1.05;background:var(--paper);box-shadow:0 14px 24px -16px rgba(35,48,63,.6)}
+  .raiders .unit:hover{scale:1.2}
+  .release:hover{scale:1.04}
+  .brand:hover img{rotate:-10deg;scale:1.15}
+  .cast li:hover .avatar{translate:0 -4px}
+  .tips li:hover,.install li:hover{translate:8px 0}
+  .map-frame:hover img{scale:1.06}
+  .chapter-tab:hover .pennant{scale:1.3}
+}
+.pennant{transition:scale .2s}
+@media (min-width:721px){
+  .bar .bar-links a,.bar .bar-links a:hover,.bar .bar-links a:focus-visible{text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-block:.3rem;transition:background-size .25s,color .25s}
+  .bar .bar-links a:hover,.bar .bar-links a:focus-visible{background-size:100% 2px}
+}
