@@ -24,7 +24,7 @@ const art = {
   warrior_idle: [192, 192, 8, 10], warrior_run: [192, 192, 6, 10], warrior_attack: [192, 192, 4, 10],
   red: [192, 192, 8, 10], yellow: [192, 192, 8, 10], purple: [192, 192, 8, 10], black: [192, 192, 8, 10],
 };
-let w, h, scale, land, hero, goal, swing = 0, last = 0, props = [], tide = [];
+let w, h, scale, land, heroes = [], last = 0, props = [], tide = [];
 let raiders = [], spawnIn = 1, spawned = 0;
 
 function add(n, x, y, ph, flip) {
@@ -152,48 +152,66 @@ function resize() {
   /* keep the castle and towers below the title text */
   const top = Math.floor(textEnd / scale + 110);
   land = { x: (w - cols * 64) / 2, y: top, cols, rows: Math.max(3, Math.floor((h - top - 16) / 64)) };
-  hero = { x: w / 2, y: land.y + land.rows * 64 - 40, flip: false };
-  goal = { ...hero };
   raiders = []; spawnIn = 1;
+  muster();
   layOut();
 }
 
-/* raiders march in from the sides; the warrior hunts the nearest one by himself */
+/* eight blue warriors, each with a post of his own and his own raider, so the fights stay spread out */
+function muster() {
+  const width = land.cols * 64, bottom = land.y + land.rows * 64 - 40;
+  const wide = width >= 900, per = wide ? 8 : 4;
+  const front = wide ? bottom : Math.min(bottom, land.y + 560), rise = wide ? 90 : 190;
+  heroes = Array.from({ length: 8 }, (_, i) => {
+    const x = land.x + width * (i % per + 0.5) / per;
+    const y = front - (wide ? i % 2 : Math.floor(i / 4)) * rise;
+    return { x, y, homeX: x, homeY: y, goal: { x, y }, swing: -Math.random(), flip: i % 2 > 0, ph: Math.random(), wait: i * 0.4 };
+  });
+}
+
 function battle(dt) {
-  const top = land.y + 150, bottom = land.y + land.rows * 64 - 20;
-  spawnIn -= dt;
-  if (spawnIn <= 0 && raiders.filter(r => r.hp > 0).length < 2) {
-    const left = spawned % 2 === 0;
-    raiders.push({
-      n: ['red', 'yellow', 'purple', 'black'][spawned++ % 4], hp: 3, fade: 1, ph: Math.random(),
-      x: left ? land.x + 30 : land.x + land.cols * 64 - 30,
-      y: top + Math.random() * Math.max(0, bottom - top), flip: !left,
-    });
-    spawnIn = 2.5;
-  }
-  let foe = null, near = Infinity;
-  for (const r of raiders) {
-    if (r.hp <= 0) { r.fade -= dt * 2; continue; }
-    const dx = hero.x - r.x, dy = hero.y - r.y, d = Math.hypot(dx, dy);
-    r.flip = dx < 0;
-    if (d > 70) { r.x += dx / d * 60 * dt; r.y += dy / d * 60 * dt; }
-    if (d < near) { near = d; foe = r; }
-  }
-  raiders = raiders.filter(r => r.fade > 0);
-  if (!foe) {
-    /* nobody to fight: keep walking a patrol in front of the castle */
-    if (Math.hypot(goal.x - hero.x, goal.y - hero.y) <= 4) {
-      goal = { x: w / 2 + (hero.x < w / 2 ? 1 : -1) * land.cols * 16, y: (top + bottom) / 2 };
+  heroes.forEach(k => {
+    let r = k.foe;
+    if (!r) {
+      k.goal = { x: k.homeX, y: k.homeY };
+      k.wait -= dt;
+      if (k.wait > 0) return;
+      /* a new raider shows up beside this post */
+      const side = spawned % 2 ? 1 : -1;
+      r = k.foe = {
+        n: ['red', 'yellow', 'purple', 'black'][spawned++ % 4], hp: 3, fade: 0.01, ph: Math.random(),
+        x: Math.max(land.x + 30, Math.min(land.x + land.cols * 64 - 30, k.homeX + side * 140)),
+        y: k.homeY + Math.random() * 30 - 15, flip: side > 0,
+      };
+      raiders.push(r);
     }
-    return;
+    if (r.hp <= 0) { k.foe = null; k.wait = 0.8 + Math.random(); return; }
+    r.fade = Math.min(1, r.fade + dt * 2);
+    const dx = k.x - r.x, dy = k.y - r.y, d = Math.hypot(dx, dy);
+    r.flip = dx < 0;
+    if (d > 70) { r.x += dx / d * 35 * dt; r.y += dy / d * 35 * dt; }
+    const side = k.x <= r.x ? -1 : 1;
+    if (d > 80) k.goal = { x: r.x + side * 64, y: r.y };
+    else {
+      k.goal = { x: k.x, y: k.y };
+      k.flip = r.x < k.x;
+      if (k.swing <= -0.35) { k.swing = 0.4; r.hp--; r.x -= side * 14; }
+    }
+  });
+  for (const r of raiders) if (r.hp <= 0) r.fade -= dt * 2;
+  raiders = raiders.filter(r => r.hp > 0 || r.fade > 0);
+}
+
+/* one warrior's step for this frame, returned as something to draw */
+function march(k, dt) {
+  const dx = k.goal.x - k.x, dy = k.goal.y - k.y, d = Math.hypot(dx, dy);
+  k.swing -= dt;
+  let act = k.swing > 0 ? 'warrior_attack' : 'warrior_idle';
+  if (d > 4) {
+    const step = Math.min(d, 90 * dt);
+    k.x += dx / d * step; k.y += dy / d * step; k.flip = dx < 0; act = 'warrior_run';
   }
-  const side = hero.x <= foe.x ? -1 : 1;
-  if (near > 80) goal = { x: foe.x + side * 64, y: foe.y };
-  else {
-    goal = { x: hero.x, y: hero.y };
-    hero.flip = foe.x < hero.x;
-    if (swing <= -0.35) { swing = 0.4; foe.hp--; foe.x -= side * 14; }
-  }
+  return { n: act, x: k.x, y: k.y, ph: k.ph, flip: k.flip, sort: k.y + 10 };
 }
 
 function drawSprite(a, t) {
@@ -234,14 +252,7 @@ function draw(ms) {
     g.drawImage(i, f * 64, 0, 64, 64, r.x - 32, r.y - 32, 64, 64);
   }
   if (!still) battle(dt);
-  const dx = goal.x - hero.x, dy = goal.y - hero.y, d = Math.hypot(dx, dy);
-  swing -= dt;
-  let act = swing > 0 ? 'warrior_attack' : 'warrior_idle';
-  if (d > 4) {
-    const step = Math.min(d, 220 * dt);
-    hero.x += dx / d * step; hero.y += dy / d * step; hero.flip = dx < 0; act = 'warrior_run';
-  }
-  const actors = props.concat(raiders.map(r => ({ ...r, sort: r.y + 10 })), [{ n: act, x: hero.x, y: hero.y, ph: 0, flip: hero.flip, sort: hero.y + 10 }]);
+  const actors = props.concat(raiders.map(r => ({ ...r, sort: r.y + 10 })), heroes.map(k => march(k, dt)));
   actors.sort((a, b) => a.sort - b.sort);
   for (const a of actors) drawSprite(a, t);
   if (onScreen) requestAnimationFrame(draw);
