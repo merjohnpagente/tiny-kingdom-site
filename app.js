@@ -140,7 +140,8 @@ function layOut() {
 }
 
 function resize() {
-  scale = Math.min(1, Math.max(0.55, innerWidth / 900));
+  /* large monitors get bigger pixel art; shorter windows keep their room for the village */
+  scale = innerWidth >= 1700 && innerHeight >= 900 ? 1.25 : Math.min(1, Math.max(0.55, innerWidth / 900));
   cv.width = cv.clientWidth; cv.height = cv.clientHeight;
   w = cv.width / scale; h = cv.height / scale;
   const cols = Math.max(4, Math.floor((w - 40) / 64));
@@ -158,6 +159,14 @@ function drawSprite(a, t) {
   g.drawImage(i, frame * fw, 0, fw, fh, -fw / 2, -fh * 0.65, fw, fh);
   g.restore();
 }
+
+/* stop drawing once the hero is scrolled away, so the rest of the page stays smooth */
+let onScreen = true, ready = false;
+new IntersectionObserver(([entry]) => {
+  const was = onScreen;
+  onScreen = entry.isIntersecting;
+  if (ready && onScreen && !was) requestAnimationFrame(draw);
+}).observe(cv);
 
 function draw(ms) {
   const t = still ? 0 : ms / 1000, dt = Math.min(0.05, (ms - last) / 1000); last = ms;
@@ -188,7 +197,7 @@ function draw(ms) {
   g.globalAlpha = 0.55;
   [0, 1].forEach(n => g.drawImage(img.cloud, ((t * (14 + n * 9) + n * w * 0.6) % (w + 576)) - 576, n * h * 0.22));
   g.globalAlpha = 1;
-  requestAnimationFrame(draw);
+  if (onScreen) requestAnimationFrame(draw);
 }
 
 cv.addEventListener('pointerdown', e => {
@@ -203,7 +212,7 @@ const load = (n, src) => new Promise(done => { const im = new Image(); img[n] = 
 Promise.all([
   ...names.map(n => load(n, n + '.png')),
   ...Object.keys(decor).map(n => load(n, 'assets/hero/' + decor[n] + '.png')),
-]).then(() => { resize(); addEventListener('resize', resize); requestAnimationFrame(draw); });
+]).then(() => { resize(); addEventListener('resize', () => { resize(); if (!onScreen) draw(last); }); ready = true; requestAnimationFrame(draw); });
 
 /* ---------- The Five Banners: chapter atlas ---------- */
 (() => {
