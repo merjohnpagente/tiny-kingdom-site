@@ -214,3 +214,7 @@ main section{scroll-margin-top:84px}
 }
 @media (max-width:720px){.js .bar-links{font-size:1.35rem}}
 @media (min-width:721px) and (max-width:920px){.bar .brand{font-size:1.9rem}.bar-links{font-size:1.1rem;gap:1.1rem}}
+
+/* ---------- Readable hero note ---------- */
+.stage{min-height:700px}
+.title small{width:fit-content;max-width:100%;padding:.2rem .8rem;line-height:1.4;font-weight:700;color:var(--ink);background:var(--paper);border-radius:12px}
