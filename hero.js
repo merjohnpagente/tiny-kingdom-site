@@ -25,7 +25,7 @@ const art = {
   red: [192, 192, 8, 10], yellow: [192, 192, 8, 10], purple: [192, 192, 8, 10], black: [192, 192, 8, 10],
 };
 let w, h, scale, land, hero, goal, swing = 0, last = 0, props = [], tide = [];
-let raiders = [], spawnIn = 1, spawned = 0, ordered = false;
+let raiders = [], spawnIn = 1, spawned = 0;
 
 function add(n, x, y, ph, flip) {
   const p = { n, x, y, ph: ph || 0, flip: !!flip };
@@ -152,7 +152,7 @@ function resize() {
   land = { x: (w - cols * 64) / 2, y: top, cols, rows: Math.max(3, Math.floor((h - top - 16) / 64)) };
   hero = { x: w / 2, y: land.y + land.rows * 64 - 40, flip: false };
   goal = { ...hero };
-  raiders = []; spawnIn = 1; ordered = false;
+  raiders = []; spawnIn = 1;
   layOut();
 }
 
@@ -178,7 +178,13 @@ function battle(dt) {
     if (d < near) { near = d; foe = r; }
   }
   raiders = raiders.filter(r => r.fade > 0);
-  if (!foe || ordered) return;
+  if (!foe) {
+    /* nobody to fight: keep walking a patrol in front of the castle */
+    if (Math.hypot(goal.x - hero.x, goal.y - hero.y) <= 4) {
+      goal = { x: w / 2 + (hero.x < w / 2 ? 1 : -1) * land.cols * 16, y: (top + bottom) / 2 };
+    }
+    return;
+  }
   const side = hero.x <= foe.x ? -1 : 1;
   if (near > 80) goal = { x: foe.x + side * 64, y: foe.y };
   else {
@@ -232,22 +238,12 @@ function draw(ms) {
   if (d > 4) {
     const step = Math.min(d, 220 * dt);
     hero.x += dx / d * step; hero.y += dy / d * step; hero.flip = dx < 0; act = 'warrior_run';
-    if (step === d) ordered = false;
-  } else ordered = false;
+  }
   const actors = props.concat(raiders.map(r => ({ ...r, sort: r.y + 10 })), [{ n: act, x: hero.x, y: hero.y, ph: 0, flip: hero.flip, sort: hero.y + 10 }]);
   actors.sort((a, b) => a.sort - b.sort);
   for (const a of actors) drawSprite(a, t);
   if (onScreen) requestAnimationFrame(draw);
 }
-
-cv.addEventListener('pointerdown', e => {
-  const b = cv.getBoundingClientRect();
-  ordered = true;
-  goal = {
-    x: Math.max(land.x + 30, Math.min(land.x + land.cols * 64 - 30, (e.clientX - b.left) / scale)),
-    y: Math.max(land.y + 40, Math.min(land.y + land.rows * 64 - 20, (e.clientY - b.top) / scale)),
-  };
-});
 
 const load = (n, src) => new Promise(done => { const im = new Image(); img[n] = im; im.onload = im.onerror = done; im.src = src; });
 Promise.all([

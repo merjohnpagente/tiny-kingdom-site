@@ -257,3 +257,5 @@ main section{scroll-margin-top:84px}
 .title .download{margin-block:.6rem .3rem;padding:.5rem 1.5rem .65rem;font-size:clamp(1.3rem,5.5vw,1.6rem)}
 .title .release{margin-block:.3rem;padding:.2rem .7rem;font-size:.78rem}
 .title small{padding:.1rem .6rem;font-size:.72rem}
+
+canvas{cursor:default}
