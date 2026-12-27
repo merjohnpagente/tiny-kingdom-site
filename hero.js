@@ -1,7 +1,7 @@
 const cv = document.getElementById('world'), g = cv.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const img = {};
-const names = ['warrior_idle', 'warrior_run', 'warrior_attack', 'castle', 'tower', 'sheep', 'tree', 'cloud', 'tiles', 'foam'];
+const names = ['warrior_idle', 'warrior_run', 'warrior_attack', 'castle', 'tower', 'sheep', 'tree', 'cloud', 'tiles', 'foam', 'red', 'yellow', 'purple', 'black'];
 /* village pieces from the game's blue banner, under assets/hero/ */
 const decor = {
   house1: 'house1', house2: 'house2', house3: 'house3', archery: 'archery',
@@ -21,9 +21,11 @@ const art = {
   rock1: [64, 64, 1, 8], rock2: [64, 64, 1, 10], rock3: [64, 64, 1, 9], rock4: [64, 64, 1, 13],
   gold3: [128, 128, 1, 4], gold4: [128, 128, 1, 2], gold5: [128, 128, 1, 16],
   v_mine: [192, 192, 8, 9], v_wood: [192, 192, 8, 9], v_hammer: [192, 192, 8, 9],
-  warrior_idle: [192, 192, 8, 10], warrior_run: [192, 192, 8, 10], warrior_attack: [192, 192, 8, 10],
+  warrior_idle: [192, 192, 8, 10], warrior_run: [192, 192, 6, 10], warrior_attack: [192, 192, 4, 10],
+  red: [192, 192, 8, 10], yellow: [192, 192, 8, 10], purple: [192, 192, 8, 10], black: [192, 192, 8, 10],
 };
 let w, h, scale, land, hero, goal, swing = 0, last = 0, props = [], tide = [];
+let raiders = [], spawnIn = 1, spawned = 0, ordered = false;
 
 function add(n, x, y, ph, flip) {
   const p = { n, x, y, ph: ph || 0, flip: !!flip };
@@ -150,7 +152,40 @@ function resize() {
   land = { x: (w - cols * 64) / 2, y: top, cols, rows: Math.max(3, Math.floor((h - top - 16) / 64)) };
   hero = { x: w / 2, y: land.y + land.rows * 64 - 40, flip: false };
   goal = { ...hero };
+  raiders = []; spawnIn = 1; ordered = false;
   layOut();
+}
+
+/* raiders march in from the sides; the warrior hunts the nearest one by himself */
+function battle(dt) {
+  const top = land.y + 150, bottom = land.y + land.rows * 64 - 20;
+  spawnIn -= dt;
+  if (spawnIn <= 0 && raiders.filter(r => r.hp > 0).length < 2) {
+    const left = spawned % 2 === 0;
+    raiders.push({
+      n: ['red', 'yellow', 'purple', 'black'][spawned++ % 4], hp: 3, fade: 1, ph: Math.random(),
+      x: left ? land.x + 30 : land.x + land.cols * 64 - 30,
+      y: top + Math.random() * Math.max(0, bottom - top), flip: !left,
+    });
+    spawnIn = 2.5;
+  }
+  let foe = null, near = Infinity;
+  for (const r of raiders) {
+    if (r.hp <= 0) { r.fade -= dt * 2; continue; }
+    const dx = hero.x - r.x, dy = hero.y - r.y, d = Math.hypot(dx, dy);
+    r.flip = dx < 0;
+    if (d > 70) { r.x += dx / d * 60 * dt; r.y += dy / d * 60 * dt; }
+    if (d < near) { near = d; foe = r; }
+  }
+  raiders = raiders.filter(r => r.fade > 0);
+  if (!foe || ordered) return;
+  const side = hero.x <= foe.x ? -1 : 1;
+  if (near > 80) goal = { x: foe.x + side * 64, y: foe.y };
+  else {
+    goal = { x: hero.x, y: hero.y };
+    hero.flip = foe.x < hero.x;
+    if (swing <= -0.35) { swing = 0.4; foe.hp--; foe.x -= side * 14; }
+  }
 }
 
 function drawSprite(a, t) {
@@ -158,6 +193,7 @@ function drawSprite(a, t) {
   const [fw, fh, frames] = art[a.n];
   const frame = frames > 1 ? Math.floor((t + a.ph) * 10) % frames : 0;
   g.save(); g.translate(a.x, a.y); if (a.flip) g.scale(-1, 1);
+  if (a.fade !== undefined) g.globalAlpha = Math.max(0, a.fade);
   g.drawImage(i, frame * fw, 0, fw, fh, -fw / 2, -fh * 0.65, fw, fh);
   g.restore();
 }
@@ -189,15 +225,16 @@ function draw(ms) {
     const f = still ? 0 : Math.floor((t + r.ph) * 10) % 16;
     g.drawImage(i, f * 64, 0, 64, 64, r.x - 32, r.y - 32, 64, 64);
   }
+  if (!still) battle(dt);
   const dx = goal.x - hero.x, dy = goal.y - hero.y, d = Math.hypot(dx, dy);
   swing -= dt;
   let act = swing > 0 ? 'warrior_attack' : 'warrior_idle';
   if (d > 4) {
     const step = Math.min(d, 220 * dt);
     hero.x += dx / d * step; hero.y += dy / d * step; hero.flip = dx < 0; act = 'warrior_run';
-    if (step === d) swing = 0.4;
-  }
-  const actors = props.concat([{ n: act, x: hero.x, y: hero.y, ph: 0, flip: hero.flip, sort: hero.y + 10 }]);
+    if (step === d) ordered = false;
+  } else ordered = false;
+  const actors = props.concat(raiders.map(r => ({ ...r, sort: r.y + 10 })), [{ n: act, x: hero.x, y: hero.y, ph: 0, flip: hero.flip, sort: hero.y + 10 }]);
   actors.sort((a, b) => a.sort - b.sort);
   for (const a of actors) drawSprite(a, t);
   if (onScreen) requestAnimationFrame(draw);
@@ -205,6 +242,7 @@ function draw(ms) {
 
 cv.addEventListener('pointerdown', e => {
   const b = cv.getBoundingClientRect();
+  ordered = true;
   goal = {
     x: Math.max(land.x + 30, Math.min(land.x + land.cols * 64 - 30, (e.clientX - b.left) / scale)),
     y: Math.max(land.y + 40, Math.min(land.y + land.rows * 64 - 20, (e.clientY - b.top) / scale)),
