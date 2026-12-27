@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story | Tiny Kingdom</title>
+<meta name="description" content="Hold the castle, gather wood and gold, and follow the Five Banners through five chapters. Free Android game by Merjohn Pagente.">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<nav class="bar" aria-label="Page">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">Tiny Kingdom</a>
+  <div class="bar-links"><a href="how-to-play.html">How to play</a><a href="army.html">Army</a><a href="story.html" aria-current="page">Story</a><a href="tips.html">Tips</a><a href="install.html">Install</a></div>
+</nav>
+<main>
+  <section class="story" id="story">
+    <div class="story-intro">
+      <h1>The Five Banners</h1>
+      <p>Red scouts have been seen beyond the east wood, and the castle stores are nearly spent. Captain Aldric gives a new Warden one last task — and from it the Chronicle of the Five Banners unspools: a forged letter in Crimson Reach, a Sun Bell sung silent in the Aurelian Wastes, a violet fog in Amethyst Mire that keeps every secret it is told, and a crown in Obsidian Keep that was never the Regent’s to wear.</p>
+      <blockquote class="epigraph">
+        <p>Five banners were woven at one loom, child. Blue, red, gold, violet, and the dark thread between them. Do not let anyone tell you the black cloth was always meant for tyrants.</p>
+        <cite>Elder Maren, Brightvale</cite>
+      </blockquote>
+    </div>
+
+    <div class="atlas">
+      <div class="chapter-tabs" role="tablist" aria-label="Chapters of the Five Banners">
+        <button class="chapter-tab" type="button" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0" style="--faction:#3F8FAD">
+          <span class="tab-head"><span class="pennant" aria-hidden="true"></span>Chapter I</span>
+          <span class="tab-name">Brightvale</span>
+          <span class="tab-sub">The Warden’s Oath</span>
+        </button>
+        <button class="chapter-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" style="--faction:#C95043">
+          <span class="tab-head"><span class="pennant" aria-hidden="true"></span>Chapter II</span>
+          <span class="tab-name">Crimson Reach</span>
+          <span class="tab-sub">A Broken Oath</span>
+        </button>
+        <button class="chapter-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" style="--faction:#E0AE3F">
+          <span class="tab-head"><span class="pennant" aria-hidden="true"></span>Chapter III</span>
+          <span class="tab-name">Aurelian Wastes</span>
+          <span class="tab-sub">The Silent Bell</span>
+        </button>
+        <button class="chapter-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" style="--faction:#8C6FB5">
+          <span class="tab-head"><span class="pennant" aria-hidden="true"></span>Chapter IV</span>
+          <span class="tab-name">Amethyst Mire</span>
+          <span class="tab-sub">What the Fog Remembers</span>
+        </button>
+        <button class="chapter-tab" type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" style="--faction:#5A6472">
+          <span class="tab-head"><span class="pennant" aria-hidden="true"></span>Chapter V</span>
+          <span class="tab-name">Obsidian Keep</span>
+          <span class="tab-sub">The Fifth Banner</span>
+        </button>
+      </div>
+
+      <article class="chapter" id="panel-0" role="tabpanel" aria-labelledby="tab-0" data-region="Brightvale" data-chapter="Chapter I · The Warden’s Oath" data-water="#45A6AA" style="--faction:#3F8FAD;--water:#45A6AA">
+        <figure class="chapter-map">
+          <div class="map-frame">
+            <img src="assets/story/maps/zone_0.webp" width="1600" height="988" decoding="async" alt="Brightvale map: a blue-roofed castle and grey stone plaza at the centre, with towers, houses, a monastery, an archery range, gold stones, sheep, villagers and the Warden on the south road.">
+          </div>
+          <figcaption>
+            <span>The Warden starts on the south road, below the plaza.</span>
+            <button class="zoom-btn" type="button" data-zoom>View larger</button>
+          </figcaption>
+        </figure>
+        <div class="cast">
+          <p class="cast-label">Faces you’ll meet</p>
+          <ul>
+            <li><span class="avatar" style="--x:0;--y:0" aria-hidden="true"></span>Captain Aldric</li>
+            <li><span class="avatar" style="--x:1;--y:0" aria-hidden="true"></span>Brann Ironhand</li>
+            <li><span class="avatar" style="--x:2;--y:0" aria-hidden="true"></span>Wynn Quickstep</li>
+            <li><span class="avatar" style="--x:4;--y:0" aria-hidden="true"></span>Elder Maren</li>
+          </ul>
+        </div>
+        <div class="chapter-copy">
+          <p class="chapter-kicker"><span class="pennant" aria-hidden="true"></span>Chapter I · The Warden’s Oath</p>
+          <h3>Brightvale</h3>
+          <p class="chapter-place">Hearth of the Blue Banner</p>
+          <p class="chapter-summary">Red scouts have been seen beyond the east wood, and the castle stores are nearly spent. Captain Aldric has one last task for a new Warden.</p>
+          <h4>The road through Brightvale</h4>
+          <ol class="beats">
+            <li>Gather 8 wood and 6 gold for the march.</li>
+            <li>Bring word to Brann Ironhand at the forge, east of the plaza.</li>
+            <li>Drive the Crimson scouts from the east wood, then break the Vanguard in the western hollow.</li>
+            <li>Defeat the Crimson Champion at the south-east orchard, then report to Captain Aldric.</li>
+          </ol>
+          <figure class="voice">
+            <span class="avatar avatar-lg" style="--x:2;--y:0" aria-hidden="true"></span>
+            <blockquote>
+              <p>“He is big, loud, and worse — patient. He will let his archers loose before he swings. Close the distance fast, Warden, and the orchard is ours.”</p>
+            </blockquote>
+            <figcaption>Wynn Quickstep</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="chapter" id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-region="Crimson Reach" data-chapter="Chapter II · A Broken Oath" data-water="#3F9CA2" style="--faction:#C95043;--water:#3F9CA2">
+        <figure class="chapter-map">
+          <div class="map-frame">
+            <img src="assets/story/maps/zone_1.webp" width="1600" height="988" loading="lazy" decoding="async" alt="Crimson Reach map: a red-roofed castle and plaza at the centre, with towers, houses, a monastery, barracks, gold stones, sheep, villagers and the Warden on the south road.">
+          </div>
+          <figcaption>
+            <span>The Warden starts on the south road; the Red Hall holds the centre.</span>
+            <button class="zoom-btn" type="button" data-zoom>View larger</button>
+          </figcaption>
+        </figure>
+        <div class="cast">
+          <p class="cast-label">Faces you’ll meet</p>
+          <ul>
+            <li><span class="avatar" style="--x:3;--y:1" aria-hidden="true"></span>Milo</li>
+            <li><span class="avatar" style="--x:1;--y:1" aria-hidden="true"></span>Dagan</li>
+            <li><span class="avatar" style="--x:0;--y:1" aria-hidden="true"></span>Captain Seraphine</li>
+            <li><span class="avatar" style="--x:4;--y:1" aria-hidden="true"></span>Lady Ysolt</li>
+          </ul>
+        </div>
+        <div class="chapter-copy">
+          <p class="chapter-kicker"><span class="pennant" aria-hidden="true"></span>Chapter II · A Broken Oath</p>
+          <h3>Crimson Reach</h3>
+          <p class="chapter-place">Where old oaths smoulder</p>
+          <p class="chapter-summary">The Crimson Banner marches under a lie. A forged letter has turned Captain Seraphine against her oldest allies, and her raiders hold the outer fields.</p>
+          <h4>The road through Crimson Reach</h4>
+          <ol class="beats">
+            <li>Break the raiders in the outer fields and find the wounded messenger on the south road.</li>
+            <li>Hear Milo’s tale, then best the Red outriders at the western camp.</li>
+            <li>Meet Dagan at the north-east watchtower and break the Red Hall vanguard before the hall.</li>
+            <li>Defeat Captain Seraphine before the Red Hall, then receive Lady Ysolt’s oath.</li>
+          </ol>
+          <figure class="voice">
+            <span class="avatar avatar-lg" style="--x:3;--y:1" aria-hidden="true"></span>
+            <blockquote>
+              <p>“I carried a letter to Captain Seraphine from the Black Regent’s envoy. He paid me to say it came from Brightvale.”</p>
+            </blockquote>
+            <figcaption>Milo</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="chapter" id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-region="Aurelian Wastes" data-chapter="Chapter III · The Silent Bell" data-water="#3BA6A4" style="--faction:#E0AE3F;--water:#3BA6A4">
+        <figure class="chapter-map">
+          <div class="map-frame">
+            <img src="assets/story/maps/zone_2.webp" width="1600" height="988" loading="lazy" decoding="async" alt="Aurelian Wastes map: the bell-towered Sun Monastery above a sandstone plaza, a gold-roofed castle to the north-east, with towers, houses, gold stones, sheep, villagers and the Warden on the south road.">
+          </div>
+          <figcaption>
+            <span>The Sun Monastery stands above the plaza; the Warden starts to the south.</span>
+            <button class="zoom-btn" type="button" data-zoom>View larger</button>
+          </figcaption>
+        </figure>
+        <div class="cast">
+          <p class="cast-label">Faces you’ll meet</p>
+          <ul>
+            <li><span class="avatar" style="--x:1;--y:2" aria-hidden="true"></span>Bellkeeper Oren</li>
+            <li><span class="avatar" style="--x:0;--y:2" aria-hidden="true"></span>Dame Solenne</li>
+            <li><span class="avatar" style="--x:4;--y:2" aria-hidden="true"></span>Abbess Caelia</li>
+            <li><span class="avatar" style="--x:3;--y:2" aria-hidden="true"></span>Novice Fen</li>
+          </ul>
+        </div>
+        <div class="chapter-copy">
+          <p class="chapter-kicker"><span class="pennant" aria-hidden="true"></span>Chapter III · The Silent Bell</p>
+          <h3>Aurelian Wastes</h3>
+          <p class="chapter-place">The bell beneath the sun</p>
+          <p class="chapter-summary">The Sun Bell has not rung for a season. Its keepers walk in a golden daze, and something hollow sits in the bell tower, ringing a note that was never meant to be struck.</p>
+          <h4>The road through the Aurelian Wastes</h4>
+          <ol class="beats">
+            <li>Silence the Hollow Choir, then speak with Bellkeeper Oren at the Sun Monastery.</li>
+            <li>Scatter the Hollow echoes at the western camp, then find Dame Solenne at the north-east watchtower.</li>
+            <li>Hear Abbess Caelia’s blessing at the Sun Monastery.</li>
+            <li>Defeat the Hollow Cantor beneath the silent bell, then hear it ring with Novice Fen.</li>
+          </ol>
+          <figure class="voice">
+            <span class="avatar avatar-lg" style="--x:4;--y:2" aria-hidden="true"></span>
+            <blockquote>
+              <p>“When his bells toll, the ground beneath you will ring first — listen with your feet and step away before the strike lands.”</p>
+            </blockquote>
+            <figcaption>Abbess Caelia</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="chapter" id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-region="Amethyst Mire" data-chapter="Chapter IV · What the Fog Remembers" data-water="#234F5D" style="--faction:#8C6FB5;--water:#234F5D">
+        <figure class="chapter-map">
+          <div class="map-frame">
+            <img src="assets/story/maps/zone_3.webp" width="1600" height="988" loading="lazy" decoding="async" alt="Amethyst Mire map: a violet-roofed castle and plaza in a misted fen, five glowing moonstone crystals toward the edges, violet houses, towers, dark pools and the Warden on the south road.">
+          </div>
+          <figcaption>
+            <span>Five moonstones mark the edges of the mire; the Warden starts on the south road.</span>
+            <button class="zoom-btn" type="button" data-zoom>View larger</button>
+          </figcaption>
+        </figure>
+        <div class="cast">
+          <p class="cast-label">Faces you’ll meet</p>
+          <ul>
+            <li><span class="avatar" style="--x:1;--y:3" aria-hidden="true"></span>Keeper Ivo</li>
+            <li><span class="avatar" style="--x:0;--y:3" aria-hidden="true"></span>Lord Ithran</li>
+            <li><span class="avatar" style="--x:2;--y:3" aria-hidden="true"></span>The Veiled Sister</li>
+            <li><span class="avatar" style="--x:4;--y:3" aria-hidden="true"></span>Oracle Nyra</li>
+          </ul>
+        </div>
+        <div class="chapter-copy">
+          <p class="chapter-kicker"><span class="pennant" aria-hidden="true"></span>Chapter IV · What the Fog Remembers</p>
+          <h3>Amethyst Mire</h3>
+          <p class="chapter-summary">A violet fog has swallowed the court. Five moonstones lie dark in the reeds, and the thing that walks when they are lit has worn many faces.</p>
+          <h4>The road through the Amethyst Mire</h4>
+          <ol class="beats">
+            <li>Light all five moonstones hidden in the mire, then speak with Keeper Ivo at the waystone plaza.</li>
+            <li>Drive the Mire Thralls from the eastern fen and find Lord Ithran at the eastern court.</li>
+            <li>Banish the fog stalkers in the western fen and seek the Veiled Sister in the northern grove.</li>
+            <li>Face the Mire Wraith by the old court, then speak with Oracle Nyra.</li>
+          </ol>
+          <figure class="voice">
+            <span class="avatar avatar-lg" style="--x:4;--y:3" aria-hidden="true"></span>
+            <blockquote>
+              <p>“It wore the shape of a forgotten queen and the voice of the Black Regent’s master. Every banner it touches, it breaks from within.”</p>
+            </blockquote>
+            <figcaption>Oracle Nyra</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="chapter" id="panel-4" role="tabpanel" aria-labelledby="tab-4" data-region="Obsidian Keep" data-chapter="Chapter V · The Fifth Banner" data-water="#1A3540" style="--faction:#5A6472;--water:#1A3540">
+        <figure class="chapter-map">
+          <div class="map-frame">
+            <img src="assets/story/maps/zone_4.webp" width="1600" height="988" loading="lazy" decoding="async" alt="Obsidian Keep map: a dark stone keep at the centre, with obsidian towers, houses, a monastery, a bed of embers to the south-east, gold stones and the Warden on the south road.">
+          </div>
+          <figcaption>
+            <span>The Warden starts on the south road, below the keep.</span>
+            <button class="zoom-btn" type="button" data-zoom>View larger</button>
+          </figcaption>
+        </figure>
+        <div class="cast">
+          <p class="cast-label">Faces you’ll meet</p>
+          <ul>
+            <li><span class="avatar" style="--x:3;--y:4" aria-hidden="true"></span>Tam</li>
+            <li><span class="avatar" style="--x:2;--y:4" aria-hidden="true"></span>The Regent’s Herald</li>
+            <li><span class="avatar" style="--x:4;--y:4" aria-hidden="true"></span>Queen Maerwyn</li>
+          </ul>
+        </div>
+        <div class="chapter-copy">
+          <p class="chapter-kicker"><span class="pennant" aria-hidden="true"></span>Chapter V · The Fifth Banner</p>
+          <h3>Obsidian Keep</h3>
+          <p class="chapter-place">Where the fifth banner fell</p>
+          <p class="chapter-summary">Four sigils burn bright. Beyond the outer bailey waits the Black Regent, wearing a crown that was never his — and behind him, the true keeper of the Fifth Banner.</p>
+          <h4>The road through Obsidian Keep</h4>
+          <ol class="beats">
+            <li>Break the Obsidian outer guard and defeat Iron Marshal Vex at the keep gate.</li>
+            <li>Find Tam in the outer bailey and silence the Regent’s knights in the eastern yard.</li>
+            <li>Confront the Regent’s Herald at the north-east tower.</li>
+            <li>Defeat the Black Regent, then free Queen Maerwyn from the obsidian doors.</li>
+          </ol>
+          <figure class="voice">
+            <span class="avatar avatar-lg" style="--x:4;--y:4" aria-hidden="true"></span>
+            <blockquote>
+              <p>“He was once the finest marshal we had. Ambition wore his face until there was nothing left beneath it. Let his crown be a lesson, not a trophy: the Fifth Banner belongs to no single brow.”</p>
+            </blockquote>
+            <figcaption>Queen Maerwyn</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Developed by <strong>Merjohn Pagente</strong></p>
+  <p>Art: Tiny Swords by Pixel Frog</p>
+</footer>
+<script src="story.js?v=4"></script>
+</body>
+</html>
