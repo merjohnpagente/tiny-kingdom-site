@@ -146,8 +146,8 @@ function resize() {
   const cols = Math.max(4, Math.floor((w - 40) / 64));
   /* keep the castle and towers below the title text */
   const note = document.querySelector('.title small');
-  const top = Math.floor(Math.max(h * 0.54, (note.offsetTop + note.offsetHeight) / scale + 120));
-  land = { x: (w - cols * 64) / 2, y: top, cols, rows: Math.max(3, Math.min(Math.floor(h * 0.42 / 64), Math.floor((h - top - 16) / 64))) };
+  const top = Math.floor((note.offsetTop + note.offsetHeight) / scale + 110);
+  land = { x: (w - cols * 64) / 2, y: top, cols, rows: Math.max(3, Math.floor((h - top - 16) / 64)) };
   hero = { x: w / 2, y: land.y + land.rows * 64 - 40, flip: false };
   goal = { ...hero };
   layOut();

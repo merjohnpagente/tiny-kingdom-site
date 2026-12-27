@@ -248,3 +248,12 @@ main section{scroll-margin-top:84px}
   .bar .bar-links a,.bar .bar-links a:hover,.bar .bar-links a:focus-visible{text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-block:.3rem;transition:background-size .25s,color .25s}
   .bar .bar-links a:hover,.bar .bar-links a:focus-visible{background-size:100% 2px}
 }
+
+/* ---------- Compact hero so the village has room ---------- */
+.stage{min-height:800px}
+.title{padding-block:1.25rem 0}
+.title h1{font-size:clamp(3rem,10vw,5rem)}
+.title p{margin-top:.25rem}
+.title .download{margin-block:.6rem .3rem;padding:.5rem 1.5rem .65rem;font-size:clamp(1.3rem,5.5vw,1.6rem)}
+.title .release{margin-block:.3rem;padding:.2rem .7rem;font-size:.78rem}
+.title small{padding:.1rem .6rem;font-size:.72rem}
