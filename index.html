@@ -7,12 +7,13 @@
 <meta name="description" content="Hold the castle, gather wood and gold, and follow the Five Banners through five chapters. Free Android game by Merjohn Pagente.">
 <link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <nav class="bar" aria-label="Page">
   <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">Tiny Kingdom</a>
-  <div class="bar-links"><a href="#how-to-play">How to play</a><a href="#army">Army</a><a href="#story">Story</a><a href="#tips">Tips</a><a href="#install">Install</a></div>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <div class="bar-links" id="menu"><a href="#how-to-play">How to play</a><a href="#army">Army</a><a href="#story">Story</a><a href="#tips">Tips</a><a href="#install">Install</a></div>
 </nav>
 <header class="stage" id="top">
   <canvas id="world" aria-label="A warrior guarding a castle. Tap the field to send him there."></canvas>
@@ -318,5 +319,6 @@
 </footer>
 <script src="hero.js?v=4"></script>
 <script src="story.js?v=4"></script>
+<script src="menu.js"></script>
 </body>
 </html>

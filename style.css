@@ -141,12 +141,24 @@ footer{flex:none}
 .brand img{image-rendering:pixelated}
 .bar-links{display:flex;gap:1.75rem;font-size:1rem;font-weight:700}
 .story-intro h2{text-align:left}
+.burger{display:none}
 @media (max-width:720px){
-  .bar{height:auto;flex-direction:column;gap:0;padding:.5rem .75rem 0}
-  .bar-links{width:100%;justify-content:space-between;gap:.75rem;overflow-x:auto;font-size:.85rem}
-  .bar-links a{padding:.7rem 0}
-  .stage{height:calc(100svh - 88px)}
   main{padding-top:2.5rem}
+  .js .burger{display:grid;place-items:center;width:44px;height:44px;margin-right:-.5rem;padding:0;border:0;background:none;color:var(--sand);cursor:pointer}
+  .burger span,.burger span::before,.burger span::after{display:block;width:24px;height:3px;background:currentColor;transition:transform .2s}
+  .burger span{position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{transform:translateY(-7px)}
+  .burger span::after{transform:translateY(7px)}
+  .burger[aria-expanded="true"] span{background:transparent}
+  .burger[aria-expanded="true"] span::before{transform:rotate(45deg)}
+  .burger[aria-expanded="true"] span::after{transform:rotate(-45deg)}
+  .burger:focus-visible{outline:3px solid var(--sand)}
+  .js .bar-links{position:fixed;top:60px;right:0;bottom:0;width:min(75vw,280px);flex-direction:column;gap:0;padding:.5rem 1.25rem;overflow-y:auto;background:var(--ink);font-size:1.15rem;box-shadow:-12px 0 24px rgba(0,0,0,.3);transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .js .bar-links.open{transform:none;visibility:visible}
+  .js .bar-links a{padding:.9rem 0;border-bottom:1px solid rgba(242,223,181,.14)}
+  html:not(.js) .bar{height:auto;flex-wrap:wrap}
+  html:not(.js) .stage{height:calc(100svh - 100px)}
 }
 
 /* ---------- Desktop ---------- */
@@ -189,6 +201,5 @@ main .release{margin-top:.75rem}
 /* ---------- Landing page anchors ---------- */
 html{scroll-behavior:smooth}
 main section{scroll-margin-top:84px}
-@media (max-width:720px){main section{scroll-margin-top:112px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:420px){.download{white-space:normal;max-width:100%}}
