@@ -259,3 +259,10 @@ main section{scroll-margin-top:84px}
 .title small{padding:.1rem .6rem;font-size:.72rem}
 
 canvas{cursor:default}
+
+/* ---------- Donate ---------- */
+.donate{text-align:center}
+.qr{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-top:1.5rem}
+.qr figure{width:min(260px,100%);margin:0;padding:1rem;background:#fff;border-radius:16px;font-weight:700}
+.qr img{display:block;width:100%;height:auto;margin-bottom:.5rem}
+@media (min-width:721px) and (max-width:920px){.bar .brand{font-size:1.7rem}.bar-links{font-size:1rem;gap:.8rem}}
