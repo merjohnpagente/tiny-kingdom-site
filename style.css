@@ -203,3 +203,14 @@ html{scroll-behavior:smooth}
 main section{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:420px){.download{white-space:normal;max-width:100%}}
+
+/* ---------- Bigger header links ---------- */
+@media (min-width:721px){
+  .bar{height:76px}
+  .stage{height:calc(100svh - 76px)}
+  .bar .brand{font-size:2.3rem}
+  .bar-links{font-size:1.35rem;gap:2.25rem}
+  main section{scroll-margin-top:100px}
+}
+@media (max-width:720px){.js .bar-links{font-size:1.35rem}}
+@media (min-width:721px) and (max-width:920px){.bar .brand{font-size:1.9rem}.bar-links{font-size:1.1rem;gap:1.1rem}}
