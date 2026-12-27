@@ -175,6 +175,10 @@ function draw(ms) {
   g.setTransform(scale, 0, 0, scale, 0, 0); g.imageSmoothingEnabled = false;
   g.clearRect(0, 0, w, h);
   const { x, y, cols, rows } = land;
+  /* clouds drift in the sky, behind the island and everyone on it */
+  g.globalAlpha = 0.4;
+  [0, 1].forEach(n => g.drawImage(img.cloud, ((t * (14 + n * 9) + n * w * 0.6) % (w + 576)) - 576, n * y * 0.35));
+  g.globalAlpha = 1;
   for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++)
     if (!c || !r || c === cols - 1 || r === rows - 1)
       g.drawImage(img.foam, (Math.floor(t * 10) % 16) * 192, 0, 192, 192, x + c * 64 - 64, y + r * 64 - 64, 192, 192);
@@ -196,9 +200,6 @@ function draw(ms) {
   const actors = props.concat([{ n: act, x: hero.x, y: hero.y, ph: 0, flip: hero.flip, sort: hero.y + 10 }]);
   actors.sort((a, b) => a.sort - b.sort);
   for (const a of actors) drawSprite(a, t);
-  g.globalAlpha = 0.55;
-  [0, 1].forEach(n => g.drawImage(img.cloud, ((t * (14 + n * 9) + n * w * 0.6) % (w + 576)) - 576, n * h * 0.22));
-  g.globalAlpha = 1;
   if (onScreen) requestAnimationFrame(draw);
 }
 
