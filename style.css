@@ -266,3 +266,7 @@ canvas{cursor:default}
 .qr figure{width:min(260px,100%);margin:0;padding:1rem;background:#fff;border-radius:16px;font-weight:700}
 .qr img{display:block;width:100%;height:auto;margin-bottom:.5rem}
 @media (min-width:721px) and (max-width:920px){.bar .brand{font-size:1.7rem}.bar-links{font-size:1rem;gap:.8rem}}
+
+/* ---------- Whole hero fits one screen ---------- */
+.stage{height:calc(100svh - 76px);min-height:540px}
+@media (max-width:720px){.stage{height:calc(100svh - 60px)}}

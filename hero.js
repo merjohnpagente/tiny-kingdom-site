@@ -144,11 +144,13 @@ function resize() {
   /* large monitors get bigger pixel art; shorter windows keep their room for the village */
   scale = innerWidth >= 1700 && innerHeight >= 900 ? 1.25 : Math.min(1, Math.max(0.55, innerWidth / 900));
   cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+  /* zoom out on short screens so the whole village fits under the title */
+  const note = document.querySelector('.title small'), textEnd = note.offsetTop + note.offsetHeight;
+  scale = Math.max(0.4, Math.min(scale, (cv.height - textEnd) / 512));
   w = cv.width / scale; h = cv.height / scale;
   const cols = Math.max(4, Math.floor((w - 40) / 64));
   /* keep the castle and towers below the title text */
-  const note = document.querySelector('.title small');
-  const top = Math.floor((note.offsetTop + note.offsetHeight) / scale + 110);
+  const top = Math.floor(textEnd / scale + 110);
   land = { x: (w - cols * 64) / 2, y: top, cols, rows: Math.max(3, Math.floor((h - top - 16) / 64)) };
   hero = { x: w / 2, y: land.y + land.rows * 64 - 40, flip: false };
   goal = { ...hero };
